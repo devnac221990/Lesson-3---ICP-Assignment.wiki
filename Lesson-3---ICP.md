@@ -1,5 +1,6 @@
 **__Program 1: __**
 **__Create a class Employee and then do the following__**
+
 •	Create a data member to count the number of Employees
 •	Create a constructor to initialize name, family, salary, department
 •	Create a function to average salary
