@@ -46,6 +46,7 @@ class Employee:
         for employee in employees:
             total += employee.getSalary()
         return total
+
 class FullTimeEmployee(Employee):
     def __init__(self,name, family, salary, department,hours):
         super.__init__(name, family, salary, department)
