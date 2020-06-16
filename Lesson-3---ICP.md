@@ -24,6 +24,7 @@ print(c.getName(), e.getFamily(), e.getSalary())
 The output is :  Ania Jones 500000
 
 **Source Code/ program: **
+
 class Employee:
     _numberOfEmployees=0
     def __init__(self, name, family, salary, department):
@@ -31,7 +32,6 @@ class Employee:
         self._family=family
         self._salary=salary
         self._department=department
-
         Employee._numberOfEmployees+=1
     def getName(self):
         return self._name
