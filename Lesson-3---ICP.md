@@ -16,23 +16,27 @@
 6) The arguments will be passed after defining init constructor consisting of methods and instances.
 7) After defining the data attributes, the arguments passed in as self can be printed.
 8) For example when we type the command :
-c=Employee("Ania",'ingley',30000,'TS') 
-d=Employee("Vivek",'ingley',400000,'TS')
-e=Employee("Davy", "Jones",500000,'TS' )
-print(c.getName(), e.getFamily(), e.getSalary())
+c =Employee("Avni",'Chats',400000,'IT')
+d=Employee("Rina",'Mehta',55500000,'HR')
+e=Employee("Anthony",'Carvalho',60000, 'HR')
+9) A functions created to calculate the average salary of the total number of employees.
 
 The output is :  Ania Jones 500000
 
 **Source Code/ program: **
-
 class Employee:
     _numberOfEmployees=0
+    _employeeSalaryList=[]
+
     def __init__(self, name, family, salary, department):
         self._name=name
         self._family=family
         self._salary=salary
         self._department=department
+        Employee._employeeSalaryList.append(salary)
         Employee._numberOfEmployees+=1
+
+
     def getName(self):
         return self._name
     def getFamily(self):
@@ -41,25 +45,42 @@ class Employee:
         return self._salary
     def getDepartment(self):
         return self._department
-    def average_Salary(self,employees:list) -> int :
-        total=0
-        for employee in employees:
-            total += employee.getSalary()
-        return total
 
+    def average_Salary(self):
+        return sum(Employee._employeeSalaryList)/Employee._numberOfEmployees
 class FullTimeEmployee(Employee):
     def __init__(self,name, family, salary, department,hours):
         super.__init__(name, family, salary, department)
-        self.numberofhours=hours
-c=Employee("Ania",'ingley',30000,'TS')
-d=Employee("Vivek",'ingley',400000,'TS')
-e=Employee("Davy", "Jones",500000,'TS' )
-print(c.getName(), e.getFamily(), e.getSalary())
+        self._hoursPerWeek=hours
+    def getHoursPerWeek(self):
+        return self._hoursPerWeek
+
+
+
+
+
+c =Employee("Avni",'Chats',400000,'IT')
+d=Employee("Rina",'Mehta',55500000,'HR')
+e=Employee("Anthony",'Carvalho',60000, 'HR')
+
+print(c.average_Salary(),'is average salary')
+print(d.getName(), d.getFamily())
+print("get number of employees: ", d._numberOfEmployees)
+
+
+
+
+
 
 **Output:**
 
 "C:\Users\Devna Chaturvedi\anaconda3\envs\om\python.exe" "C:/Users/Devna Chaturvedi/PycharmProjects/untitled/Lesson 3 - Program 1.py"
-Ania Jones 500000
+18653333.333333332 is average salary
+Rina Mehta
+get number of employees:  3
+
+Process finished with exit code 0
+
 
 Process finished with exit code 0
 
