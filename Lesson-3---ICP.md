@@ -127,6 +127,7 @@ Using NumPy create random vector of size 20 having only float in the range 1-20.
 3) After importing the array the array is to be reshaped in a 2 dimensional format consisting of 4 rows and 5 columns. The array will be reshaped using reshape function into (4,5) format
 4) The np.max function helps in printing the highest value in each from a given random array.
 5) The print syntax gives the output of maximum values from each row.
+6) In the final step where condition is used to replace the maximum value in each row of the random array with 0 by the given syntax and defining the axis  = 1 for the row.
 
 
 **Source Code/ program**
@@ -139,22 +140,38 @@ print(randomarray)
 randomarray = randomarray.reshape(4,5)
 print (randomarray)
 
-np.max(randomarray, axis = 1)
-print(np.max(randomarray, axis = 1))
+print("After reshape")
+print(randomarray)
+print('\n')
+print('after replacing max values')
+print(np.where(randomarray == np.max(randomarray, axis=1).reshape(-1,1), 0, randomarray))
 
 **Output: **
+
 "C:\Users\Devna Chaturvedi\anaconda3\envs\om\python.exe" "C:/Users/Devna Chaturvedi/PycharmProjects/untitled/Lesson 3 program 2.py"
-[10.35359464  5.07050183 16.04769992  6.78954581 10.95382396 11.41174495
- 10.8196018   2.37831646 16.2540442   2.77193692 14.35736787  1.54487049
- 13.8761798   1.71089877  8.92020986  1.83153158 18.93271867 16.15880752
- 18.27480666  0.35337881]
-[[10.35359464  5.07050183 16.04769992  6.78954581 10.95382396]
- [11.41174495 10.8196018   2.37831646 16.2540442   2.77193692]
- [14.35736787  1.54487049 13.8761798   1.71089877  8.92020986]
- [ 1.83153158 18.93271867 16.15880752 18.27480666  0.35337881]]
-[16.04769992 16.2540442  14.35736787 18.93271867]
+[ 6.6519689  19.14257873 10.07072905  1.34851953  5.2518484   0.98934762
+ 14.0328373   4.14129412 10.48592374  8.59187308  2.84926592 16.06846981
+ 17.5254742   3.15921364 19.13799539  3.83479925  9.22711945 13.32599245
+ 17.55925028  8.30204118]
+[[ 6.6519689  19.14257873 10.07072905  1.34851953  5.2518484 ]
+ [ 0.98934762 14.0328373   4.14129412 10.48592374  8.59187308]
+ [ 2.84926592 16.06846981 17.5254742   3.15921364 19.13799539]
+ [ 3.83479925  9.22711945 13.32599245 17.55925028  8.30204118]]
+After reshape
+[[ 6.6519689  19.14257873 10.07072905  1.34851953  5.2518484 ]
+ [ 0.98934762 14.0328373   4.14129412 10.48592374  8.59187308]
+ [ 2.84926592 16.06846981 17.5254742   3.15921364 19.13799539]
+ [ 3.83479925  9.22711945 13.32599245 17.55925028  8.30204118]]
+
+
+after replacing max values
+[[ 6.6519689   0.         10.07072905  1.34851953  5.2518484 ]
+ [ 0.98934762  0.          4.14129412 10.48592374  8.59187308]
+ [ 2.84926592 16.06846981 17.5254742   3.15921364  0.        ]
+ [ 3.83479925  9.22711945 13.32599245  0.          8.30204118]]
 
 Process finished with exit code 0
+
 
 
 
